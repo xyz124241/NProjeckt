@@ -1,0 +1,45 @@
+name: Build Plugins
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # JDK 25 reicht für alle Module (NeptuneCommandWhitelist braucht 25, die anderen setzen release=21 selbst)
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Alle Plugins bauen
+        run: mvn -B -ntp clean package
+
+      - name: Jars einsammeln
+        run: |
+          mkdir -p dist
+          find . -path '*/target/*.jar' ! -name 'original-*' ! -name '*-sources.jar' -exec cp {} dist/ \;
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neptun-plugins
+          path: dist/*.jar
+
+      # Bei einem Tag wie v1.0.0 werden die Jars automatisch als GitHub-Release veröffentlicht
+      - name: Release erstellen
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar

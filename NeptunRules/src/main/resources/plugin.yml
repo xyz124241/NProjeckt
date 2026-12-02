@@ -1,0 +1,23 @@
+name: NeptunRules
+version: 1.0.0
+main: de.neptun.rules.NeptunRules
+api-version: '1.21'
+author: Neptun
+description: World modes (hardcore, advancements, gamerules), owner protection and simple regions - all in menus
+commands:
+  nrules:
+    description: World rules menu
+    usage: /nrules [revive <player>|owner <add|remove|list> <name>]
+    permission: neptunrules.admin
+  nrg:
+    description: Region menu
+    usage: /nrg [wand]
+    aliases: [rg]
+    permission: neptunrules.admin
+permissions:
+  neptunrules.admin:
+    description: Use the menus
+    default: op
+  neptunrules.bypass:
+    description: Ignore region protection
+    default: op

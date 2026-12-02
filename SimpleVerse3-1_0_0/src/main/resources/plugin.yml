@@ -1,0 +1,7 @@
+name: SimpleVerse3
+version: 1.0.0
+main: de.simpleverse3.SimpleVerse3
+api-version: '1.21'
+load: POSTWORLD
+softdepend: [TAB]
+description: Verbindet den Chat von world, world_nether und world_the_end. Tab-Liste und Scoreboard bleiben beim TAB-Plugin.

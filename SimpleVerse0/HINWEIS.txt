@@ -1,0 +1,1 @@
+Die originale pom.xml war nicht im Jar. Diese pom.xml ist neu erzeugt (Paper API 1.21.8). Weitere Abhaengigkeiten (z.B. LuckPerms, TAB) ggf. ergaenzen.

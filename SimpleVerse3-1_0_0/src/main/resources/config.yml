@@ -1,0 +1,24 @@
+# Welten, die verbunden werden
+worlds:
+  - world
+  - world_nether
+  - world_the_end
+
+chat:
+  enabled: true
+
+# Tab-Liste: AUS, damit das TAB-Plugin das uebernimmt
+tablist:
+  enabled: false
+  header: "&6&lMein Server"
+  footer: "&7Online: &a%online%&7/&a%max%"
+
+# Eigenes Scoreboard: AUS, damit das Scoreboard vom TAB-Plugin benutzt wird
+scoreboard:
+  enabled: false
+  title: "&6&lMein Server"
+  lines:
+    - ""
+    - "&7Online: &a%online%&7/&a%max%"
+    - ""
+    - "&eWelten verbunden"

@@ -1,0 +1,38 @@
+name: Decompile jars
+
+# Manuell starten: Actions -> "Decompile jars" -> Run workflow.
+# Legt den Quellcode aller Jars aus dem Ordner jars/ als Artifact "decompiled-sources" ab.
+on:
+  workflow_dispatch:
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Vineflower laden
+        run: curl -fsSL -o vineflower.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar
+
+      - name: Jars dekompilieren
+        run: |
+          mkdir -p decompiled
+          for jar in jars/*.jar; do
+            name=$(basename "$jar" .jar)
+            mkdir -p "decompiled/$name"
+            java -jar vineflower.jar "$jar" "decompiled/$name/"
+            # Vineflower schreibt bei Jar-Eingabe wieder ein Jar mit .java-Dateien -> entpacken
+            for out in decompiled/$name/*.jar; do
+              [ -f "$out" ] && unzip -q -o "$out" -d "decompiled/$name/src" && rm "$out"
+            done
+          done
+          find decompiled -name '*.java' | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decompiled-sources
+          path: decompiled
